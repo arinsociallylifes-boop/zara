@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Biodata — Teks Berjalan</title>
+  <style>
+    /* Reset ringan */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#FFF7FB 0%, #F9FCFF 100%);
+      color: #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 920px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(15,23,42,0.08);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+    }
+
+    /* area foto kiri */
+    .profile {
+      padding: 28px;
+      background: linear-gradient(180deg,#ffeef8 0%, #fff0f6 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: start;
+      gap: 18px;
+    }
+
+    .photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: linear-gradient(135deg,#ffd6e8,#ff9fc0);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #6b0447;
+      font-size: 28px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(255, 144, 189, 0.25);
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    .name { font-size: 20px; font-weight: 700; color:#3b0b2e; text-align:center; }
+    .role { font-size: 13px; color:#5b3b4a; opacity:0.9; text-align:center; }
+
+    .left-list { width:100%; margin-top:6px; }
+    .left-list dt { font-weight:700; font-size:13px; color:#4a2a3b; margin-top:12px; }
+    .left-list dd { margin-left:0; color:#5f4b57; font-size:14px; margin-top:6px; }
+
+    /* area kanan */
+    .content {
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-title {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      color:#2f1b28;
+    }
+
+    .bio-text {
+      color:#4a3b44;
+      line-height:1.5;
+      font-size:14px;
+    }
+
+    .grid {
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      background: linear-gradient(180deg,#fff0f6,#fff6fb);
+      border: 1px solid rgba(203,85,140,0.12);
+      padding: 10px;
+      border-radius: 12px;
+      font-size:13px;
+      color:#5f2b3c;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+
+    /* Teks berjalan (ticker) */
+    .ticker-wrap {
+      margin-top: auto;
+      border-top: 1px dashed rgba(60,20,40,0.05);
+      background: linear-gradient(90deg, rgba(255,240,249,0.7), rgba(255,250,250,0.5));
+      padding: 14px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ticker {
+      display: inline-block;
+      white-space: nowrap;
+      will-change: transform;
+      /* Sesuaikan durasi sesuai panjang teks; lebih panjang teks => lebih lama */
+      animation: scroll-left 18s linear infinite;
+      font-weight:600;
+      font-size:14px;
+      color:#7a1535;
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Aksesibilitas: jika prefer-reduced-motion aktif, matikan animasi */
+    @media (prefers-reduced-motion: reduce) {
+      .ticker { animation: none; }
+    }
+
+    /* Responsif */
+    @media (max-width: 800px) {
+      .card { grid-template-columns: 1fr; padding-bottom:0; }
+      .profile { flex-direction: row; gap: 14px; padding: 20px; align-items:center; justify-content:flex-start; }
+      .photo { width:90px; height:90px; font-size:20px; }
+      .content { padding: 20px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <article class="card" aria-labelledby="biodata-title">
+    <!-- Kiri: foto & ringkasan -->
+    <aside class="profile">
+      <div class="photo" aria-hidden="true">
+        <!-- Ganti src ke foto asli kamu, atau hapus <img> dan biarkan inisial -->
+        <!-- <img src="foto-saya.jpg" alt="Foto Nama"> -->
+        NF
+      </div>
+
+      <div style="text-align:center;">
+        <div class="name" id="biodata-title">Zahra Fahrani Nabila</div>
+        <div class="role">Pelajar / Mahasiswa / Pekerjaan</div>
+
+        <dl class="left-list" aria-label="Informasi singkat">
+          <dt>Tempat, Tanggal Lahir</dt>
+          <dd>Pekanbaru, 11 April 2009</dd>
+
+          
+
+          <dt>Instagram</dt>
+          <dd>https://www.instagram.com/zahraafahrrani?igsh=cDlqcTUxYjR2bmE1</dd>
+        </dl>
+      </div>
+    </aside>
+
+    
+
+      <!-- Ticker / teks berjalan -->
+      <div class="ticker-wrap" role="region" aria-label="Teks berjalan biodata">
+        <div class="ticker" id="ticker">
+          <!-- Ganti baris di bawah ini dengan teks biodata yang ingin digulirkan -->
+          Zahra Fahrani Nabila— Pelajar Informatika • Motivasi: "Kerja keras + Konsistensi" •
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Catatan: ganti inisial di .photo atau masukkan <img src="...">, dan sesuaikan teks di #ticker -->
+</body>
+</html>
